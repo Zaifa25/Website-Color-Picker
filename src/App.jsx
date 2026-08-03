@@ -115,7 +115,7 @@ function App() {
   return (
     <div className="app-wrapper">
       {/* Top bar with extension name */}
-      <Header />
+      <Header activeColor={currentColor} />
 
       {/* Main content area */}
       <main className="app-main">
