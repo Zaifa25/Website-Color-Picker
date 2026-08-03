@@ -10,6 +10,7 @@ import ColorPreview from "./components/ColorPreview.jsx";
 import ColorHarmonies from "./components/ColorHarmonies.jsx";
 import ContrastChecker from "./components/ContrastChecker.jsx";
 import PresetPalettes from "./components/PresetPalettes.jsx";
+import GradientGenerator from "./components/GradientGenerator.jsx";
 import History from "./components/History.jsx";
 import Footer from "./components/Footer.jsx";
 
@@ -170,6 +171,9 @@ function App() {
 
         {/* ── Preset Color Palettes ── */}
         <PresetPalettes onSelectColor={handleSelectFromHistory} />
+
+        {/* ── CSS Gradient Generator ── */}
+        <GradientGenerator color={currentColor} />
 
         {/* ── Color History ── */}
         <History
