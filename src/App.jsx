@@ -27,6 +27,7 @@ function App() {
   const [errorMsg, setErrorMsg] = useState("");
   const [toastMsg, setToastMsg] = useState("");
   const [toastVisible, setToastVisible] = useState(false);
+  const [activeTab, setActiveTab] = useState("all");
 
   const triggerToast = (msg) => {
     setToastMsg(msg);
@@ -160,20 +161,58 @@ function App() {
           </div>
         )}
 
+        {/* ── Navigation Tabs ── */}
+        <div className="nav-tabs-bar">
+          <button
+            className={`nav-tab-item ${activeTab === "all" ? "active" : ""}`}
+            onClick={() => setActiveTab("all")}
+          >
+            <i className="bi bi-grid-fill me-1" /> All
+          </button>
+          <button
+            className={`nav-tab-item ${activeTab === "formats" ? "active" : ""}`}
+            onClick={() => setActiveTab("formats")}
+          >
+            <i className="bi bi-sliders me-1" /> Formats
+          </button>
+          <button
+            className={`nav-tab-item ${activeTab === "harmonies" ? "active" : ""}`}
+            onClick={() => setActiveTab("harmonies")}
+          >
+            <i className="bi bi-palette me-1" /> Harmonies
+          </button>
+          <button
+            className={`nav-tab-item ${activeTab === "presets" ? "active" : ""}`}
+            onClick={() => setActiveTab("presets")}
+          >
+            <i className="bi bi-[#6366f1] bi-collection me-1" /> Presets
+          </button>
+        </div>
+
         {/* ── Color Preview: swatch + HEX + RGB ── */}
-        <ColorPreview color={currentColor} onCopy={(val) => triggerToast(`Copied: ${val}`)} />
+        {(activeTab === "all" || activeTab === "formats") && (
+          <ColorPreview color={currentColor} onCopy={(val) => triggerToast(`Copied: ${val}`)} />
+        )}
 
         {/* ── Color Harmonies Generator ── */}
-        <ColorHarmonies color={currentColor} onSelectColor={handleSelectFromHistory} />
+        {(activeTab === "all" || activeTab === "harmonies") && (
+          <ColorHarmonies color={currentColor} onSelectColor={handleSelectFromHistory} />
+        )}
 
         {/* ── WCAG Accessibility Contrast Checker ── */}
-        <ContrastChecker color={currentColor} />
+        {(activeTab === "all" || activeTab === "formats") && (
+          <ContrastChecker color={currentColor} />
+        )}
 
         {/* ── Preset Color Palettes ── */}
-        <PresetPalettes onSelectColor={handleSelectFromHistory} />
+        {(activeTab === "all" || activeTab === "presets") && (
+          <PresetPalettes onSelectColor={handleSelectFromHistory} />
+        )}
 
         {/* ── CSS Gradient Generator ── */}
-        <GradientGenerator color={currentColor} onCopy={() => triggerToast("Copied CSS Gradient!")} />
+        {(activeTab === "all" || activeTab === "harmonies") && (
+          <GradientGenerator color={currentColor} onCopy={() => triggerToast("Copied CSS Gradient!")} />
+        )}
 
         {/* ── Color History ── */}
         <History
@@ -190,7 +229,7 @@ function App() {
       <Toast message={toastMsg} visible={toastVisible} />
 
       {/* Bottom bar */}
-      <Footer />
+      <Footer activeColor={currentColor} />
     </div>
   );
 }

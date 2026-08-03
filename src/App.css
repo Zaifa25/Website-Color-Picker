@@ -1012,18 +1012,97 @@ body {
   opacity: 1;
 }
 
+/* ─── Navigation Tabs Bar ─── */
+.nav-tabs-bar {
+  display: flex;
+  gap: 4px;
+  background: rgba(22, 27, 42, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 4px;
+  margin-top: 12px;
+}
+
+.nav-tab-item {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: #64748b;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 6px 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.nav-tab-item:hover {
+  color: #e2e8f0;
+}
+
+.nav-tab-item.active {
+  background: rgba(79, 142, 247, 0.2);
+  color: #60a5fa;
+  border: 1px solid rgba(79, 142, 247, 0.4);
+}
+
 /* ─── Footer ─── */
 .app-footer {
   padding: 10px 16px;
-  text-align: center;
-  border-top: 1px solid #1a1d27;
-  font-size: 0.68rem;
-  color: #3a3f55;
+  background: rgba(15, 18, 28, 0.8);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: #64748b;
 }
 
-.app-footer a {
-  color: #4f8ef7;
-  text-decoration: none;
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-brand {
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.footer-version {
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #60a5fa;
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+}
+
+.shortcut-hint {
+  font-size: 0.65rem;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kbd-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+  padding: 1px 4px;
+  color: #cbd5e1;
 }
 
 /* ─── Divider ─── */

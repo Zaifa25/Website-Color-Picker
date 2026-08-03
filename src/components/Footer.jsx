@@ -1,14 +1,19 @@
-// Footer.jsx — A simple footer at the bottom of the popup
+// Footer.jsx — Sleek footer with shortcut tips, version tag, and dynamic indicator
 
 import React from "react";
 
-function Footer() {
+function Footer({ activeColor }) {
   return (
     <footer className="app-footer">
-      <span>Website Color Picker &nbsp;·&nbsp; </span>
-      <span style={{ color: "#4f8ef7" }}>
-        <i className="bi bi-eyedropper" /> v1.0
-      </span>
+      <div className="footer-left">
+        <span className="footer-brand">Color Studio</span>
+        <span className="footer-version">v1.2</span>
+      </div>
+      <div className="footer-right">
+        <span className="shortcut-hint">
+          <kbd className="kbd-badge">Esc</kbd> Cancel
+        </span>
+      </div>
     </footer>
   );
 }
