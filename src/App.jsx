@@ -123,12 +123,13 @@ function App() {
       <main className="app-main">
         {/* ── Pick Color Button ── */}
         <button
-          className="pick-btn"
+          className={`pick-btn ${isPicking ? "picking" : ""}`}
           onClick={handlePickColor}
           disabled={isPicking}
         >
-          <i className="bi bi-eyedropper" />
-          {isPicking ? "Picking…" : "Pick Color"}
+          <i className={`bi ${isPicking ? "bi-arrow-repeat spin-icon" : "bi-eyedropper pulse-icon"}`} />
+          <span>{isPicking ? "Sampling Screen Color…" : "Pick Color"}</span>
+          <div className="btn-shimmer" />
         </button>
 
         {/* Show an error message if something went wrong */}
