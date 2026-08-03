@@ -9,6 +9,7 @@ import Header from "./components/Header.jsx";
 import ColorPreview from "./components/ColorPreview.jsx";
 import ColorHarmonies from "./components/ColorHarmonies.jsx";
 import ContrastChecker from "./components/ContrastChecker.jsx";
+import PresetPalettes from "./components/PresetPalettes.jsx";
 import History from "./components/History.jsx";
 import Footer from "./components/Footer.jsx";
 
@@ -166,6 +167,9 @@ function App() {
 
         {/* ── WCAG Accessibility Contrast Checker ── */}
         <ContrastChecker color={currentColor} />
+
+        {/* ── Preset Color Palettes ── */}
+        <PresetPalettes onSelectColor={handleSelectFromHistory} />
 
         {/* ── Color History ── */}
         <History
