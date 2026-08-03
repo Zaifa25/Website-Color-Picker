@@ -1,45 +1,81 @@
-// History.jsx — Shows the last 10 picked colors as clickable swatches
-// Clicking a swatch loads that color back into the main display
+// History.jsx — Interactive color history grid with favorite toggles & bulk export
 
-import React from "react";
+import React, { useState } from "react";
 
-function History({ history, onSelect, onClear }) {
-  // Don't render the history section at all if there are no saved colors
+function History({ history, favorites = [], onSelect, onClear, onToggleFavorite, onCopyAll }) {
+  const [copiedAll, setCopiedAll] = useState(false);
+
   if (!history || history.length === 0) {
     return null;
   }
 
+  const handleCopyAll = () => {
+    const text = history.join(", ");
+    navigator.clipboard.writeText(text).then(() => {
+      setCopiedAll(true);
+      if (onCopyAll) onCopyAll(text);
+      setTimeout(() => setCopiedAll(false), 1500);
+    });
+  };
+
   return (
     <div className="history-section">
-      {/* Thin line separator above history */}
-      <div className="section-divider" />
-
-      {/* Section header: title + clear button */}
       <div className="history-header">
         <h2 className="history-title">
-          <i className="bi bi-clock-history" style={{ marginRight: 5 }} />
-          Recent Colors ({history.length})
+          <i className="bi bi-clock-history me-1" />
+          History ({history.length})
         </h2>
 
-        {/* Clear all button — calls the onClear function from App.jsx */}
-        <button className="clear-btn" onClick={onClear} title="Clear all history">
-          <i className="bi bi-trash3" /> Clear
-        </button>
+        <div className="history-actions">
+          <button
+            className={`history-action-btn ${copiedAll ? "success" : ""}`}
+            onClick={handleCopyAll}
+            title="Copy all HEX codes to clipboard"
+          >
+            <i className={`bi ${copiedAll ? "bi-check2" : "bi-files"}`} />
+            {copiedAll ? "Copied All" : "Copy All"}
+          </button>
+          <button
+            className="history-action-btn danger"
+            onClick={onClear}
+            title="Clear history"
+          >
+            <i className="bi bi-trash3" /> Clear
+          </button>
+        </div>
       </div>
 
-      {/* Grid of color swatches — one per saved color */}
       <div className="history-grid">
-        {history.map((hexColor, index) => (
-          <button
-            key={index}
-            className="history-swatch"
-            style={{ backgroundColor: hexColor }}
-            onClick={() => onSelect(hexColor)}   // Load this color when clicked
-            data-hex={hexColor.toUpperCase()}    // Used in the CSS tooltip
-            title={hexColor.toUpperCase()}
-            aria-label={`Select color ${hexColor}`}
-          />
-        ))}
+        {history.map((hexColor, index) => {
+          const isFav = favorites.includes(hexColor.toUpperCase());
+          return (
+            <div
+              key={index}
+              className={`history-swatch-wrapper ${isFav ? "is-favorite" : ""}`}
+            >
+              <button
+                className="history-swatch"
+                style={{ backgroundColor: hexColor }}
+                onClick={() => onSelect(hexColor)}
+                data-hex={hexColor.toUpperCase()}
+                title={`Select ${hexColor.toUpperCase()}`}
+                aria-label={`Select color ${hexColor}`}
+              />
+              {onToggleFavorite && (
+                <button
+                  className="fav-toggle-btn"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onToggleFavorite(hexColor.toUpperCase());
+                  }}
+                  title={isFav ? "Remove from favorites" : "Favorite this color"}
+                >
+                  <i className={`bi ${isFav ? "bi-star-fill" : "bi-star"}`} />
+                </button>
+              )}
+            </div>
+          );
+        })}
       </div>
     </div>
   );

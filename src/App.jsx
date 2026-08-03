@@ -23,26 +23,41 @@ function App() {
   // history: an array of hex strings, most recent first
   const [history, setHistory] = useState([]);
 
+  // favorites: an array of favorited hex strings
+  const [favorites, setFavorites] = useState([]);
+
   // isPicking: true while the EyeDropper is open (disables the button)
   const [isPicking, setIsPicking] = useState(false);
 
   // errorMsg: shown if the browser doesn't support EyeDropper or user cancels unexpectedly
   const [errorMsg, setErrorMsg] = useState("");
 
-  // ─── Load history from Chrome storage on startup ──────────────────────
+  // ─── Load history & favorites from Chrome storage on startup ──────────────
   useEffect(() => {
-    // chrome.storage.local persists data even after the popup closes
-    // It's available because we declared "storage" in manifest.json
     if (typeof chrome !== "undefined" && chrome.storage) {
-      chrome.storage.local.get(["colorHistory"], (result) => {
+      chrome.storage.local.get(["colorHistory", "colorFavorites"], (result) => {
         if (result.colorHistory) {
           setHistory(result.colorHistory);
         }
+        if (result.colorFavorites) {
+          setFavorites(result.colorFavorites);
+        }
       });
     }
-    // Note: In a normal browser (non-extension), chrome.storage won't exist.
-    // The app still works, colors just won't persist between sessions.
-  }, []); // Empty array = run only once when the component first mounts
+  }, []);
+
+  const handleToggleFavorite = (hexColor) => {
+    const upper = hexColor.toUpperCase();
+    setFavorites((prev) => {
+      const updated = prev.includes(upper)
+        ? prev.filter((c) => c !== upper)
+        : [...prev, upper];
+      if (typeof chrome !== "undefined" && chrome.storage) {
+        chrome.storage.local.set({ colorFavorites: updated });
+      }
+      return updated;
+    });
+  };
 
   // ─── Save history to Chrome storage whenever it changes ───────────────
   useEffect(() => {
@@ -155,8 +170,10 @@ function App() {
         {/* ── Color History ── */}
         <History
           history={history}
+          favorites={favorites}
           onSelect={handleSelectFromHistory}
           onClear={handleClearHistory}
+          onToggleFavorite={handleToggleFavorite}
         />
       </main>
 
