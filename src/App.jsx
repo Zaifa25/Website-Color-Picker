@@ -7,6 +7,7 @@ import "./App.css";
 // Import our smaller components
 import Header from "./components/Header.jsx";
 import ColorPreview from "./components/ColorPreview.jsx";
+import ColorHarmonies from "./components/ColorHarmonies.jsx";
 import History from "./components/History.jsx";
 import Footer from "./components/Footer.jsx";
 
@@ -142,6 +143,9 @@ function App() {
 
         {/* ── Color Preview: swatch + HEX + RGB ── */}
         <ColorPreview color={currentColor} />
+
+        {/* ── Color Harmonies Generator ── */}
+        <ColorHarmonies color={currentColor} onSelectColor={handleSelectFromHistory} />
 
         {/* ── Color History ── */}
         <History
