@@ -8,6 +8,7 @@ import "./App.css";
 import Header from "./components/Header.jsx";
 import ColorPreview from "./components/ColorPreview.jsx";
 import ColorHarmonies from "./components/ColorHarmonies.jsx";
+import ContrastChecker from "./components/ContrastChecker.jsx";
 import History from "./components/History.jsx";
 import Footer from "./components/Footer.jsx";
 
@@ -146,6 +147,9 @@ function App() {
 
         {/* ── Color Harmonies Generator ── */}
         <ColorHarmonies color={currentColor} onSelectColor={handleSelectFromHistory} />
+
+        {/* ── WCAG Accessibility Contrast Checker ── */}
+        <ContrastChecker color={currentColor} />
 
         {/* ── Color History ── */}
         <History
