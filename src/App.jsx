@@ -11,6 +11,7 @@ import ColorHarmonies from "./components/ColorHarmonies.jsx";
 import ContrastChecker from "./components/ContrastChecker.jsx";
 import PresetPalettes from "./components/PresetPalettes.jsx";
 import GradientGenerator from "./components/GradientGenerator.jsx";
+import Toast from "./components/Toast.jsx";
 import History from "./components/History.jsx";
 import Footer from "./components/Footer.jsx";
 
@@ -19,20 +20,19 @@ const MAX_HISTORY = 10;
 
 function App() {
   // ─── State ───────────────────────────────────────────────────────────────
-  // currentColor: the hex string of the last picked color, e.g. "#0D6EFD"
   const [currentColor, setCurrentColor] = useState(null);
-
-  // history: an array of hex strings, most recent first
   const [history, setHistory] = useState([]);
-
-  // favorites: an array of favorited hex strings
   const [favorites, setFavorites] = useState([]);
-
-  // isPicking: true while the EyeDropper is open (disables the button)
   const [isPicking, setIsPicking] = useState(false);
-
-  // errorMsg: shown if the browser doesn't support EyeDropper or user cancels unexpectedly
   const [errorMsg, setErrorMsg] = useState("");
+  const [toastMsg, setToastMsg] = useState("");
+  const [toastVisible, setToastVisible] = useState(false);
+
+  const triggerToast = (msg) => {
+    setToastMsg(msg);
+    setToastVisible(true);
+    setTimeout(() => setToastVisible(false), 2200);
+  };
 
   // ─── Load history & favorites from Chrome storage on startup ──────────────
   useEffect(() => {
@@ -161,7 +161,7 @@ function App() {
         )}
 
         {/* ── Color Preview: swatch + HEX + RGB ── */}
-        <ColorPreview color={currentColor} />
+        <ColorPreview color={currentColor} onCopy={(val) => triggerToast(`Copied: ${val}`)} />
 
         {/* ── Color Harmonies Generator ── */}
         <ColorHarmonies color={currentColor} onSelectColor={handleSelectFromHistory} />
@@ -173,7 +173,7 @@ function App() {
         <PresetPalettes onSelectColor={handleSelectFromHistory} />
 
         {/* ── CSS Gradient Generator ── */}
-        <GradientGenerator color={currentColor} />
+        <GradientGenerator color={currentColor} onCopy={() => triggerToast("Copied CSS Gradient!")} />
 
         {/* ── Color History ── */}
         <History
@@ -182,8 +182,12 @@ function App() {
           onSelect={handleSelectFromHistory}
           onClear={handleClearHistory}
           onToggleFavorite={handleToggleFavorite}
+          onCopyAll={() => triggerToast("Copied all history colors!")}
         />
       </main>
+
+      {/* Floating Toast Alert */}
+      <Toast message={toastMsg} visible={toastVisible} />
 
       {/* Bottom bar */}
       <Footer />
